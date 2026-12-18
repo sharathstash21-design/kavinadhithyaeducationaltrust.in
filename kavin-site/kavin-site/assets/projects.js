@@ -1,26 +1,32 @@
-// Edit the PROJECTS array only.
+// ===== EDIT DATA HERE ONLY. Add or change rows; charts update automatically. =====
 const PROJECTS=[
-  {tag:"2015 – 2016",title:"PMKVY",detail:"Target: 2015 – 420, 2016 – 600",img:"assets/img/certificate-ceremony.webp",alt:"Certificate distribution ceremony for free vocational skill training"},
-  {tag:"2022 – 2025",title:"Smarth",detail:"Target: 2022 – 300, 2023 – 400, 2024 – 800, 2025 – 300",img:"assets/img/trainee-batch.webp",alt:"Batch of skill training candidates with instructors"},
-  {tag:"2016 & 2023",title:"TNSDC and PMKVY",detail:"Target: 2016 (PMKVY) – 150, 2023 (TNSDC) – 90",img:"assets/img/skill-classroom.webp",alt:"Youth computer and office skill training classroom session"},
-  {tag:"2020 – 2024",title:"CSR",detail:"Target: 2020 (Infosys) – 1,000, 2021 – 2,000, 2024 – 2,000",img:"assets/img/vocational-workshop.webp",alt:"Hands-on vocational training workshop led by an instructor"}
+  {scheme:"PMKVY",year:2015,target:420},
+  {scheme:"PMKVY",year:2016,target:600},
+  {scheme:"PMKVY",year:2016,target:150},
+  {scheme:"Smarth",year:2022,target:300},
+  {scheme:"Smarth",year:2023,target:400},
+  {scheme:"Smarth",year:2024,target:800},
+  {scheme:"Smarth",year:2025,target:300},
+  {scheme:"TNSDC",year:2023,target:90},
+  {scheme:"CSR",year:2020,target:1000,note:"Infosys"},
+  {scheme:"CSR",year:2021,target:2000},
+  {scheme:"CSR",year:2024,target:2000}
 ];
-(()=>{
-  const grid=document.getElementById("projects-grid");
-  if(!grid)return;
-  grid.replaceChildren(...PROJECTS.map(p=>{
-    const card=document.createElement("article");card.className="card";
-    if(p.img){
-      const img=document.createElement("img");img.className="thumb";img.src=p.img;img.alt=p.alt||p.title;img.loading="lazy";
-      card.append(img);
-    }else{
-      const ph=document.createElement("div");ph.className="ph";ph.textContent="Project photo";
-      card.append(ph);
-    }
-    if(p.tag){const t=document.createElement("span");t.className="tag";t.textContent=p.tag;card.append(t)}
-    const h=document.createElement("h3");h.textContent=p.title;
-    const d=document.createElement("p");d.textContent=p.detail;
-    card.append(h,d);
-    return card;
-  }));
-})();
+const COLORS={PMKVY:"#1f5fbf",Smarth:"#0e2a47",TNSDC:"#2f8f6b",CSR:"#d98e04"};
+const fmt=n=>n.toLocaleString("en-IN");
+const schemes=[...new Set(PROJECTS.map(p=>p.scheme))];
+let active="All";
+// scheme summary cards
+document.getElementById("sum").innerHTML=schemes.map(s=>{const r=PROJECTS.filter(p=>p.scheme===s);const t=r.reduce((a,p)=>a+p.target,0);const ys=r.map(p=>p.year);
+ return `<div class="card" style="border-top:5px solid ${COLORS[s]}"><span class="tag">${Math.min(...ys)} to ${Math.max(...ys)}</span><h3>${s}</h3><p style="font-size:2rem;font-weight:700;color:var(--ink);font-family:'Bricolage Grotesque'">${fmt(t)}</p><p>${r.length} project ${r.length>1?"years":"year"}, candidates targeted</p></div>`}).join("");
+// year column chart
+const years={};PROJECTS.forEach(p=>years[p.year]=(years[p.year]||0)+p.target);
+const max=Math.max(...Object.values(years));
+document.getElementById("cols").innerHTML=Object.keys(years).sort().map(y=>`<div class="col"><span>${fmt(years[y])}</span><i style="height:${Math.max(6,years[y]/max*100)}%"></i><b>${y}</b></div>`).join("");
+// filter + bars
+const flt=document.getElementById("flt");
+flt.innerHTML=["All",...schemes].map(s=>`<button class="chip" aria-pressed="${s==="All"}" data-s="${s}">${s}</button>`).join("");
+flt.onclick=e=>{const b=e.target.closest("button");if(!b)return;active=b.dataset.s;flt.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()};
+function draw(){const rows=PROJECTS.filter(p=>active==="All"||p.scheme===active).sort((a,b)=>a.year-b.year);const m=Math.max(...rows.map(p=>p.target));
+ document.getElementById("bars").innerHTML=rows.map(p=>`<div class="brow"><div class="bl"><strong>${p.scheme}</strong> ${p.year}${p.note?" ("+p.note+")":""}</div><div class="bt"><i style="width:${p.target/m*100}%;background:${COLORS[p.scheme]}"></i></div><div class="bv">${fmt(p.target)}</div></div>`).join("")}
+draw();

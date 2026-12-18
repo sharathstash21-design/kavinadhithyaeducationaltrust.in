@@ -1,26 +1,20 @@
-// Add one line per photo. Shows placeholders until photos are added.
-const GALLERY=[
-  {src:"assets/img/certificate-ceremony.webp",caption:"Certificate distribution ceremony under Tamil Nadu skill development",tag:"Ceremony"},
-  {src:"assets/img/trainee-batch.webp",caption:"Graduating youth skill training batch with instructors",tag:"Trainees"},
-  {src:"assets/img/skill-classroom.webp",caption:"Computer and office skills classroom session",tag:"Classroom"},
-  {src:"assets/img/soft-skills.webp",caption:"Communication and mock interview preparation",tag:"Soft skills"},
-  {src:"assets/img/vocational-workshop.webp",caption:"Hands-on technical and vocational workbench training",tag:"Workshop"}
+// ===== ADD PHOTOS HERE ONLY =====
+// 1. Put image in assets/img/ (WebP, under 150 KB).  2. Add one line below.  3. Redeploy.
+// cat must be one of: "Skill training","Radian IAS Academy","Events","CSR"
+const PHOTOS=[
+  {src:"assets/img/certificate-ceremony.webp", title:"TNSDC certificate distribution ceremony", cat:"Events"},
+  {src:"assets/img/trainee-batch.webp", title:"Youth skill training batch", cat:"Skill training"},
+  {src:"assets/img/skill-classroom.webp", title:"Classroom computer & office training", cat:"Skill training"},
+  {src:"assets/img/soft-skills.webp", title:"Communication & interview preparation", cat:"Radian IAS Academy"},
+  {src:"assets/img/vocational-workshop.webp", title:"Hands-on practical workbench training", cat:"Skill training"}
 ];
-(()=>{
-  const grid=document.getElementById("gallery-grid");
-  if(!grid)return;
-  const items=GALLERY.length?GALLERY:Array.from({length:6},()=>({src:"",caption:"Photo coming soon.",tag:"Gallery"}));
-  grid.replaceChildren(...items.map(item=>{
-    const card=document.createElement("article");card.className="card";
-    if(item.src){
-      const img=document.createElement("img");img.className="thumb";img.src=item.src;img.alt=item.caption||"Gallery photo";img.loading="lazy";
-      card.append(img);
-    }else{
-      const ph=document.createElement("div");ph.className="ph";ph.textContent="Photo";
-      card.append(ph);
-    }
-    if(item.tag){const t=document.createElement("span");t.className="tag";t.textContent=item.tag;card.append(t)}
-    if(item.caption){const p=document.createElement("p");p.textContent=item.caption;card.append(p)}
-    return card;
-  }));
-})();
+const CATS=["Skill training","Radian IAS Academy","Events","CSR"];
+const list=PHOTOS.length?PHOTOS:CATS.flatMap(c=>[{title:"Photo coming soon",cat:c},{title:"Photo coming soon",cat:c}]);
+let cat="All";const g=document.getElementById("gal"),f=document.getElementById("gf"),lb=document.getElementById("lb");
+f.innerHTML=["All",...CATS].map(c=>`<button class="chip" aria-pressed="${c==="All"}" data-c="${c}">${c}</button>`).join("");
+f.onclick=e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;f.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()};
+function draw(){const r=list.filter(p=>cat==="All"||p.cat===cat);
+ g.innerHTML=r.map((p,i)=>p.src?`<button class="tile" data-i="${i}"><img loading="lazy" src="${p.src}" alt="${p.title}"><span>${p.title}</span></button>`:`<div class="tile ph0"><b>${p.cat}</b><span>${p.title}</span></div>`).join("");
+ g.onclick=e=>{const t=e.target.closest(".tile[data-i]");if(!t)return;const p=r[t.dataset.i];lb.querySelector("img").src=p.src;lb.querySelector("img").alt=p.title;lb.querySelector("p").textContent=p.title;lb.hidden=false}}
+lb.onclick=e=>{if(e.target!==lb.querySelector("img"))lb.hidden=true};document.addEventListener("keydown",e=>{if(e.key==="Escape")lb.hidden=true});
+draw();
