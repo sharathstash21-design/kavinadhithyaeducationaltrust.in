@@ -11,6 +11,7 @@ const CONFIG={
   social:{facebook:"",instagram:"",youtube:"",linkedin:""} // paste social URLs when ready
 };
 // =================================
+(()=>{
 const pages=[["index.html","Home"],["about.html","About Us"],["projects.html","Previous Projects"],["gallery.html","Gallery"],["contact.html","Contact Us"]];
 const cur=location.pathname.split("/").pop()||"index.html";
 document.querySelector("header").innerHTML=`<div class="wrap"><a class="brand" href="index.html"><i>${CONFIG.short[0]}</i>${CONFIG.name}</a>
@@ -125,6 +126,7 @@ qf.addEventListener("submit",e=>{
     return d;
   });
 });
+})();
 document.querySelectorAll(".mapbox").forEach(b=>{const q=encodeURIComponent(CONFIG.address);
   b.innerHTML=(CONFIG.mapEmbed?`<iframe title="Map to ${CONFIG.name}" loading="lazy" src="${CONFIG.mapEmbed}"></iframe>`:"")+`<p style="margin-top:10px"><a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">Open in Google Maps</a></p>`});
 document.querySelectorAll("[data-cinfo]").forEach(el=>{
