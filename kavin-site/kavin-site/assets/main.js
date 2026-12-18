@@ -2,11 +2,11 @@
 const CONFIG={
   name:"Kavin Adhithya Educational Trust",
   short:"KAET",
-  whatsapp:"91XXXXXXXXXX",          // country code + number, no + or spaces
-  phone:"+91 XXXXX XXXXX",
-  email:"info@kavinadhithyaeducationaltrust.in",
-  address:"[Full address, City, Tamil Nadu]",
-  mapEmbed:"",                      // paste Google Maps embed src here
+  whatsapp:"919543356320",          // country code + number, no + or spaces
+  phone:"+91 95433 56320",
+  email:"radiandharampuri@gmail.com",
+  address:"77/C ASTC Nagar, Pennagaram Road, Dharmapuri, Tamil Nadu",
+  mapEmbed:"https://www.google.com/maps?q=77C+ASTC+Nagar+Pennagaram+Road+Dharmapuri&output=embed",                      // paste Google Maps embed src here
   sheetUrl:""                       // paste Apps Script Web App URL here
 };
 // =================================
