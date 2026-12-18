@@ -11,10 +11,10 @@ const CONFIG={
   social:{facebook:"",instagram:"",youtube:"",linkedin:""} // paste social URLs when ready
 };
 // =================================
-const pages=[["index.html","Home"],["about.html","About Us"],["projects.html","Previous Projects"],["gallery.html","Gallery"]];
+const pages=[["index.html","Home"],["about.html","About Us"],["projects.html","Previous Projects"],["gallery.html","Gallery"],["contact.html","Contact Us"]];
 const cur=location.pathname.split("/").pop()||"index.html";
 document.querySelector("header").innerHTML=`<div class="wrap"><a class="brand" href="index.html"><i>${CONFIG.short[0]}</i>${CONFIG.name}</a>
-<button class="menu" aria-label="Menu" aria-expanded="false">Menu</button><nav>${pages.map(p=>`<a href="${p[0]}"${p[0]===cur?' aria-current="page"':""}>${p[1]}</a>`).join("")}<a class="btn" href="contact.html#apply">Enquire now</a></nav></div>`;
+<button class="menu" aria-label="Menu" aria-expanded="false">Menu</button><nav>${pages.map(p=>`<a href="${p[0]}"${p[0]===cur?' aria-current="page"':""}>${p[1]}</a>`).join("")}<button class="btn" type="button" id="enqBtn">Enquire now</button></nav></div>`;
 const UI_ICONS={
   phone:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
   mail:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
@@ -90,14 +90,41 @@ wa.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="eveno
 document.body.append(wa);
 const m=document.querySelector(".menu");m.onclick=()=>{const n=document.querySelector("nav");m.setAttribute("aria-expanded",n.classList.toggle("open"))};
 const f=document.getElementById("enquiry");
-if(f)f.addEventListener("submit",async e=>{e.preventDefault();const out=document.getElementById("msg");
-  if(f.website.value)return;                       // honeypot
-  if(!CONFIG.sheetUrl){out.textContent="Form is not connected yet.";return}
-  const b=f.querySelector("button");b.disabled=true;out.textContent="Sending...";
-  try{await fetch(CONFIG.sheetUrl,{method:"POST",mode:"no-cors",body:new URLSearchParams(new FormData(f))});
-    f.reset();out.textContent="Thank you. We will call you within 1 working day."}
+async function sendEnquiry(form,out,buildPayload){
+  if(form.website.value)return;                       // honeypot
+  if(!CONFIG.sheetUrl){out.textContent="Form is not connected yet. Please WhatsApp us or call "+CONFIG.phone+".";return}
+  const b=form.querySelector('button[type="submit"]');b.disabled=true;out.textContent="Sending...";
+  try{await fetch(CONFIG.sheetUrl,{method:"POST",mode:"no-cors",body:buildPayload(form)});
+    form.reset();out.textContent="Thank you. We will call you within 1 working day."}
   catch(_){out.textContent="Could not send. Please WhatsApp us instead."}
-  b.disabled=false});
+  b.disabled=false;
+}
+if(f)f.addEventListener("submit",e=>{e.preventDefault();sendEnquiry(f,document.getElementById("msg"),frm=>new URLSearchParams(new FormData(frm)))});
+// Quick Enquiry popup modal
+const qm=document.createElement("div");qm.className="qmodal";qm.hidden=true;qm.setAttribute("role","dialog");qm.setAttribute("aria-modal","true");qm.setAttribute("aria-labelledby","qtitle");
+qm.innerHTML=`<div class="qbox"><button class="qclose" type="button" aria-label="Close">&times;</button><h2 id="qtitle">Quick Enquiry</h2><p class="lead">Share your course interest and we will call you back.</p>
+<form id="qform" style="margin-top:16px"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Course name<input name="course" placeholder="e.g. Group 4, Banking, PMKVY, Smarth" required></label>
+<label>Mobile number<input name="phone" type="tel" pattern="[0-9+ ]{10,14}" placeholder="+91 98765 43210" required></label>
+<label>Remarks<textarea name="remarks" rows="3" placeholder="Questions or preferred batch timing"></textarea></label>
+<button class="btn" type="submit">Send quick enquiry</button><p id="qmsg" role="status"></p></form></div>`;
+document.body.append(qm);
+const qf=document.getElementById("qform"),qout=document.getElementById("qmsg"),qBtn=document.getElementById("enqBtn");
+function closeQ(){qm.hidden=true;qBtn&&qBtn.focus()}
+if(qBtn)qBtn.onclick=()=>{document.querySelector("nav").classList.remove("open");m.setAttribute("aria-expanded","false");qm.hidden=false;qf.course.focus()};
+qm.querySelector(".qclose").onclick=closeQ;
+qm.onclick=e=>{if(e.target===qm)closeQ()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!qm.hidden)closeQ()});
+qf.addEventListener("submit",e=>{
+  e.preventDefault();
+  sendEnquiry(qf,qout,frm=>{
+    const d=new URLSearchParams();
+    d.set("name","Quick Enquiry");d.set("phone",frm.phone.value.trim());d.set("email","");d.set("type","Quick Enquiry");
+    const c=frm.course.value.trim(),r=frm.remarks.value.trim();
+    d.set("message",`Course: ${c}${r?" | Remarks: "+r:""}`);
+    return d;
+  });
+});
 document.querySelectorAll(".mapbox").forEach(b=>{const q=encodeURIComponent(CONFIG.address);
   b.innerHTML=(CONFIG.mapEmbed?`<iframe title="Map to ${CONFIG.name}" loading="lazy" src="${CONFIG.mapEmbed}"></iframe>`:"")+`<p style="margin-top:10px"><a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">Open in Google Maps</a></p>`});
 document.querySelectorAll("[data-cinfo]").forEach(el=>{
