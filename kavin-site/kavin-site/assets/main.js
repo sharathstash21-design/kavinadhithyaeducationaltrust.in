@@ -8,12 +8,24 @@ const CONFIG={
   address:"77/C ASTC Nagar, Pennagaram Road, Dharmapuri, Tamil Nadu",
   mapEmbed:"https://www.google.com/maps?q=77C+ASTC+Nagar+Pennagaram+Road+Dharmapuri&output=embed",                      // paste Google Maps embed src here
   sheetUrl:"",                      // paste Apps Script Web App URL here
-  social:{facebook:"",instagram:"",youtube:"",linkedin:""} // paste social URLs when ready
+  social:{facebook:"",instagram:"",youtube:"",linkedin:""}, // paste social URLs when ready
+  updates:[
+    "Radian IAS Academy: Coaching for Group 1, Group 2, Group 4, Banking, Railway, PG TRB & TET",
+    "Government Skill Training under PMKVY, Smarth & TNSDC — Enquire now",
+    "7,000+ Candidates Trained | 11,200+ Students Coached | 7,321 Exam Results",
+    "Dharmapuri Centre: 77/C ASTC Nagar, Pennagaram Road — Call +91 95433 56320"
+  ]
 };
 // =================================
 (()=>{
 const pages=[["index.html","Home"],["about.html","About Us"],["projects.html","Previous Projects"],["gallery.html","Gallery"],["contact.html","Contact Us"]];
 const cur=location.pathname.split("/").pop()||"index.html";
+if(CONFIG.updates&&CONFIG.updates.length){
+  const tk=document.createElement("div");tk.className="ticker";tk.setAttribute("aria-label","Latest updates");
+  const track=CONFIG.updates.map(u=>`<span class="tk-item"><b>Update</b>${u}</span>`).join("");
+  tk.innerHTML=`<div class="tk-track">${track}<span class="tk-dup" aria-hidden="true">${track}</span></div>`;
+  document.body.prepend(tk);
+}
 document.querySelector("header").innerHTML=`<div class="wrap"><a class="brand" href="index.html"><i>${CONFIG.short[0]}</i>${CONFIG.name}</a>
 <button class="menu" aria-label="Menu" aria-expanded="false">Menu</button><nav>${pages.map(p=>`<a href="${p[0]}"${p[0]===cur?' aria-current="page"':""}>${p[1]}</a>`).join("")}<button class="btn" type="button" id="enqBtn">Enquire now</button></nav></div>`;
 const UI_ICONS={
