@@ -3,7 +3,7 @@ Domain: kavinadhithyaeducationaltrust.in (GoDaddy, owned and controlled by NUERA
 Type: static 4-page site. No build step. Files are in `kavin-site/`.
 
 ## Pages
-Also: privacy.html and terms.html (linked in footer on every page). Map and contact info come from CONFIG via `.mapbox` and `data-cinfo` elements.
+Also: gallery.html (photos list in assets/gallery.js, add one line per photo; shows placeholders until then), projects page is data-driven from assets/projects.js (edit the PROJECTS array only). privacy.html and terms.html (linked in footer on every page). Map and contact info come from CONFIG via `.mapbox` and `data-cinfo` elements.
 
 index.html (Home), about.html (About Us), projects.html (Previous Projects), contact.html (Contact Us + enquiry form + map)
 Shared: assets/style.css, assets/main.js (injects header, footer, floating WhatsApp button on every page, handles form)

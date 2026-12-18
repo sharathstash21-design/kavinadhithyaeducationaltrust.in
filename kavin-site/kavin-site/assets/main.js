@@ -10,7 +10,7 @@ const CONFIG={
   sheetUrl:""                       // paste Apps Script Web App URL here
 };
 // =================================
-const pages=[["index.html","Home"],["about.html","About Us"],["projects.html","Previous Projects"],["contact.html","Contact Us"]];
+const pages=[["index.html","Home"],["about.html","About Us"],["projects.html","Previous Projects"],["gallery.html","Gallery"],["contact.html","Contact Us"]];
 const cur=location.pathname.split("/").pop()||"index.html";
 document.querySelector("header").innerHTML=`<div class="wrap"><a class="brand" href="index.html"><i>${CONFIG.short[0]}</i>${CONFIG.name}</a>
 <button class="menu" aria-label="Menu" aria-expanded="false">Menu</button><nav>${pages.map(p=>`<a href="${p[0]}"${p[0]===cur?' aria-current="page"':""}>${p[1]}</a>`).join("")}<a class="btn" href="contact.html#apply">Enquire now</a></nav></div>`;
