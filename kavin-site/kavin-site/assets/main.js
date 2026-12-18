@@ -22,8 +22,9 @@ const pages=[["index.html","Home"],["about.html","About Us"],["projects.html","P
 const cur=location.pathname.split("/").pop()||"index.html";
 if(CONFIG.updates&&CONFIG.updates.length){
   const tk=document.createElement("div");tk.className="ticker";tk.setAttribute("aria-label","Latest updates");
-  const track=CONFIG.updates.map(u=>`<span class="tk-item"><b>Update</b>${u}</span>`).join("");
-  tk.innerHTML=`<div class="tk-track">${track}<span class="tk-dup" aria-hidden="true">${track}</span></div>`;
+  const track=CONFIG.updates.map(u=>`<span class="tk-item">${u}</span>`).join('<span class="tk-dot" aria-hidden="true"></span>');
+  tk.innerHTML=`<div class="wrap tk-in"><span class="tk-lbl">Updates</span><div class="tk-view"><div class="tk-track">${track}<span class="tk-dot" aria-hidden="true"></span><span class="tk-dup" aria-hidden="true">${track}<span class="tk-dot"></span></span></div></div><button class="tk-x" type="button" aria-label="Hide updates">&times;</button></div>`;
+  tk.querySelector(".tk-x").onclick=()=>tk.remove();
   document.body.prepend(tk);
 }
 document.querySelector("header").innerHTML=`<div class="wrap"><a class="brand" href="index.html"><i>${CONFIG.short[0]}</i>${CONFIG.name}</a>
