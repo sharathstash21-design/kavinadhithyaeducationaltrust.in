@@ -11,10 +11,15 @@ const CONFIG={
   social:{facebook:"",instagram:"",youtube:"",linkedin:""} // paste social URLs when ready
 };
 // =================================
-const pages=[["index.html","Home"],["about.html","About Us"],["projects.html","Previous Projects"],["gallery.html","Gallery"],["contact.html","Contact Us"]];
+const pages=[["index.html","Home"],["about.html","About Us"],["projects.html","Previous Projects"],["gallery.html","Gallery"]];
 const cur=location.pathname.split("/").pop()||"index.html";
 document.querySelector("header").innerHTML=`<div class="wrap"><a class="brand" href="index.html"><i>${CONFIG.short[0]}</i>${CONFIG.name}</a>
 <button class="menu" aria-label="Menu" aria-expanded="false">Menu</button><nav>${pages.map(p=>`<a href="${p[0]}"${p[0]===cur?' aria-current="page"':""}>${p[1]}</a>`).join("")}<a class="btn" href="contact.html#apply">Enquire now</a></nav></div>`;
+const UI_ICONS={
+  phone:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>'
+};
 const SOC_ICONS={
   facebook:['Facebook','M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z'],
   instagram:['Instagram','M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z'],
@@ -26,13 +31,74 @@ const socHtml=Object.entries(SOC_ICONS).map(([k,[label,d]])=>{
   return `<a href="${u||'#'}" aria-label="${label}"${u?' target="_blank" rel="noopener"':' onclick="return false" title="'+label+' link coming soon"'}>`+
     `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${d}"/></svg></a>`;
 }).join("");
-document.querySelector("footer").innerHTML=`<div class="wrap"><div><strong style="color:#fff">${CONFIG.name}</strong><br>${CONFIG.address}<div class="social" aria-label="Social media">${socHtml}</div></div>
-<div>${CONFIG.phone}<br><a href="mailto:${CONFIG.email}">${CONFIG.email}</a></div><div>&copy; ${new Date().getFullYear()} ${CONFIG.name}<br><a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Use</a><br>Website by <a href="https://www.nuera.space">NUERA Digital</a></div></div>`;
+const telHref=`tel:${CONFIG.phone.replace(/\s+/g,"")}`;
+document.querySelector("footer").innerHTML=`<div class="wrap">
+  <div class="ft-grid">
+    <div>
+      <div class="ft-title">${CONFIG.name}</div>
+      <p class="ft-desc">Skill training, competitive exam coaching and placement support for youth in Tamil Nadu since 2015.</p>
+      <div class="social" aria-label="Social media">${socHtml}</div>
+    </div>
+    <div>
+      <div class="ft-head">Programmes</div>
+      <ul class="ft-links">
+        <li><a href="index.html#offer">Radian IAS Academy</a></li>
+        <li><a href="projects.html">PMKVY &amp; Smarth Training</a></li>
+        <li><a href="projects.html">TNSDC Skill Projects</a></li>
+        <li><a href="projects.html">Corporate CSR Programmes</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-head">Quick Links</div>
+      <ul class="ft-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="projects.html">Previous Projects</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-head">Contact</div>
+      <ul class="ft-links">
+        <li class="ft-citem">${UI_ICONS.phone}<a href="${telHref}">${CONFIG.phone}</a></li>
+        <li class="ft-citem">${UI_ICONS.mail}<a href="mailto:${CONFIG.email}">${CONFIG.email}</a></li>
+        <li class="ft-citem">${UI_ICONS.pin}<span>${CONFIG.address}</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-partner">
+    <div class="ft-partner-left">
+      <img src="https://assets.nuera.space/nuera-agency-full-logo.webp" alt="NUERA Digital" loading="lazy">
+      <span class="ft-sep" aria-hidden="true"></span>
+      <span>Digital &amp; Technology Partner</span>
+    </div>
+    <div class="ft-partner-right">
+      <a href="mailto:hello@nuera.space">${UI_ICONS.mail}hello@nuera.space</a>
+      <a href="tel:+919944152130">${UI_ICONS.phone}+91 99441 52130</a>
+      <a class="ft-site" href="https://www.nuera.space" target="_blank" rel="noopener">nuera.space &#8599;</a>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <div>&copy; ${new Date().getFullYear()} ${CONFIG.name}. All rights reserved.</div>
+    <div class="ft-legal"><a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy Policy</a></div>
+  </div>
+</div>`;
 document.querySelectorAll("[data-cinfo]").forEach(el=>{
-  el.textContent="";
-  const tel=document.createElement("a");tel.href=`tel:${CONFIG.phone.replace(/\s+/g,"")}`;tel.textContent=CONFIG.phone;
-  const mail=document.createElement("a");mail.href=`mailto:${CONFIG.email}`;mail.textContent=CONFIG.email;
-  el.append(document.createTextNode(CONFIG.address),document.createElement("br"),tel,document.createElement("br"),mail);
+  const row=(ico,label,val,href)=>{
+    const item=document.createElement("div");item.className="cinfo-item";
+    const badge=document.createElement("span");badge.className="cinfo-ico";badge.innerHTML=ico;
+    const body=document.createElement("div");
+    const lbl=document.createElement("span");lbl.className="cinfo-lbl";lbl.textContent=label;
+    const node=document.createElement(href?"a":"span");node.className="cinfo-val";node.textContent=val;
+    if(href)node.href=href;
+    body.append(lbl,node);item.append(badge,body);return item;
+  };
+  el.replaceChildren(
+    row(UI_ICONS.phone,"Mobile",CONFIG.phone,telHref),
+    row(UI_ICONS.mail,"Email",CONFIG.email,`mailto:${CONFIG.email}`),
+    row(UI_ICONS.pin,"Address",CONFIG.address,"")
+  );
 });
 document.querySelectorAll(".mapbox").forEach(box=>{
   if(!CONFIG.mapEmbed)return;

@@ -46,13 +46,38 @@ form{display:grid;gap:14px}label{font-weight:600;display:grid;gap:6px}
 input,select,textarea{font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 .hp{position:absolute;left:-9999px}
 #msg{font-weight:600;min-height:1.5em}
+.cinfo{display:grid;gap:12px;margin-top:20px}
+.cinfo-item{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.cinfo-ico{width:40px;height:40px;flex:0 0 40px;border-radius:10px;background:var(--mint);color:var(--ink);display:grid;place-items:center}
+.cinfo-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cinfo-lbl{display:block;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.cinfo-val{display:block;font-weight:600;color:var(--ink);text-decoration:none;margin-top:2px;word-break:break-word}
+a.cinfo-val:hover{color:var(--blue);text-decoration:underline}
 iframe{width:100%;height:280px;border:0;border-radius:var(--r);margin-top:18px}
-footer{background:var(--ink);color:#b9c8da;padding:44px 0;font-size:.95rem}
-footer a{color:#fff}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.social{display:flex;gap:10px;margin-top:12px}
-.social a{width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.12);display:grid;place-items:center;color:#fff;transition:background .15s}
+footer{background:var(--ink);color:#b9c8da;padding:56px 0 28px;font-size:.95rem}
+footer a{color:#d9e4f0;text-decoration:none}footer a:hover{color:#fff}
+.ft-grid{display:grid;grid-template-columns:1.35fr 1fr .85fr 1.05fr;gap:36px}
+.ft-title{font:700 1.2rem "Bricolage Grotesque",sans-serif;color:#fff;margin-bottom:12px}
+.ft-desc{color:#9eb3ca;line-height:1.6;max-width:34ch}
+.ft-head{font:700 .8rem "Source Sans 3",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;margin-bottom:14px}
+.ft-links{list-style:none;padding:0;display:grid;gap:10px}
+.ft-citem{display:flex;gap:10px;align-items:flex-start}
+.ft-citem svg{width:17px;height:17px;flex:0 0 17px;margin-top:4px;fill:none;stroke:#9eb3ca;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.social{display:flex;gap:10px;margin-top:18px}
+.social a{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#fff;transition:background .15s}
 .social a:hover{background:var(--blue)}
 .social svg{width:17px;height:17px;fill:currentColor}
+.ft-partner{margin-top:38px;padding:14px 20px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.ft-partner-left,.ft-partner-right{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ft-partner img{height:28px;width:auto;display:block}
+.ft-sep{width:1px;height:22px;background:rgba(255,255,255,.2)}
+.ft-partner-right a{display:inline-flex;align-items:center;gap:7px;font-size:.92rem;color:#c9d7e6}
+.ft-partner-right svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ft-partner-right .ft-site{color:var(--sun);font-weight:700}
+.ft-bottom{margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:.88rem;color:#9eb3ca}
+.ft-legal{display:flex;gap:10px;align-items:center}
+@media(max-width:900px){.ft-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.ft-grid{grid-template-columns:1fr}.ft-sep{display:none}}
 .wa{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .wa svg{width:32px;fill:#fff}
 @media(max-width:820px){.hero .wrap,.split{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.stats div+div{border:0;border-top:1px solid var(--line)}
