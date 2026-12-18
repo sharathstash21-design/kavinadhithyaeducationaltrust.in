@@ -70,7 +70,7 @@ document.querySelector("footer").innerHTML=`<div class="wrap">
   </div>
   <div class="ft-partner">
     <div class="ft-partner-left">
-      <img src="https://assets.nuera.space/nuera-agency-full-logo.webp" alt="NUERA Digital" loading="lazy">
+      <img src="https://assets.nuera.space/nuera-agency-full-logo.webp" alt="NUERA Digital" width="118" height="31" loading="lazy">
       <span class="ft-sep" aria-hidden="true"></span>
       <span>Digital &amp; Technology Partner</span>
     </div>
@@ -106,7 +106,7 @@ const qm=document.createElement("div");qm.className="qmodal";qm.hidden=true;qm.s
 qm.innerHTML=`<div class="qbox"><button class="qclose" type="button" aria-label="Close">&times;</button><h2 id="qtitle">Quick Enquiry</h2><p class="lead">Share your course interest and we will call you back.</p>
 <form id="qform" style="margin-top:16px"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label>Course name<input name="course" placeholder="e.g. Group 4, Banking, PMKVY, Smarth" required></label>
-<label>Mobile number<input name="phone" type="tel" pattern="[0-9+ ]{10,14}" placeholder="+91 98765 43210" required></label>
+<label>Mobile number<input name="phone" type="tel" autocomplete="tel" pattern="[0-9+ ]{10,14}" placeholder="+91 98765 43210" required></label>
 <label>Remarks<textarea name="remarks" rows="3" placeholder="Questions or preferred batch timing"></textarea></label>
 <button class="btn" type="submit">Send quick enquiry</button><p id="qmsg" role="status"></p></form></div>`;
 document.body.append(qm);
@@ -126,7 +126,6 @@ qf.addEventListener("submit",e=>{
     return d;
   });
 });
-})();
 document.querySelectorAll(".mapbox").forEach(b=>{const q=encodeURIComponent(CONFIG.address);
   b.innerHTML=(CONFIG.mapEmbed?`<iframe title="Map to ${CONFIG.name}" loading="lazy" src="${CONFIG.mapEmbed}"></iframe>`:"")+`<p style="margin-top:10px"><a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">Open in Google Maps</a></p>`});
 document.querySelectorAll("[data-cinfo]").forEach(el=>{
@@ -145,3 +144,4 @@ document.querySelectorAll("[data-cinfo]").forEach(el=>{
     row(UI_ICONS.pin,"Address",CONFIG.address,"")
   );
 });
+})();

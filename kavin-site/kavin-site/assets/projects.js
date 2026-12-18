@@ -18,8 +18,8 @@ const PROJECTS=[
   const schemes=[...new Set(PROJECTS.map(p=>p.scheme))];
   let active="All";
   // scheme summary cards
-  document.getElementById("sum").innerHTML=schemes.map(s=>{const r=PROJECTS.filter(p=>p.scheme===s);const t=r.reduce((a,p)=>a+p.target,0);const ys=r.map(p=>p.year);
-   return `<div class="card" style="border-top:5px solid ${COLORS[s]}"><span class="tag">${Math.min(...ys)} to ${Math.max(...ys)}</span><h3>${s}</h3><p style="font-size:2rem;font-weight:700;color:var(--ink);font-family:'Bricolage Grotesque'">${fmt(t)}</p><p>${r.length} project ${r.length>1?"years":"year"}, candidates targeted</p></div>`}).join("");
+  document.getElementById("sum").innerHTML=schemes.map(s=>{const r=PROJECTS.filter(p=>p.scheme===s);const t=r.reduce((a,p)=>a+p.target,0);const ys=r.map(p=>p.year);const mn=Math.min(...ys),mx=Math.max(...ys);
+   return `<div class="card" style="border-top:5px solid ${COLORS[s]}"><span class="tag">${mn===mx?mn:`${mn} to ${mx}`}</span><h3>${s}</h3><p style="font-size:2rem;font-weight:700;color:var(--ink);font-family:'Bricolage Grotesque'">${fmt(t)}</p><p>${r.length} project ${r.length>1?"years":"year"}, candidates targeted</p></div>`}).join("");
   // year column chart
   const years={};PROJECTS.forEach(p=>years[p.year]=(years[p.year]||0)+p.target);
   const max=Math.max(...Object.values(years));
